@@ -96,7 +96,7 @@ Messages are in Hebrew and include the numbers: "עגבניות: סוכם 6 ₪,
 | 7 | "עגב' מובחרות סוג א" where the order says "עגבניות" | `OK` |
 | 8 | Unreadable text | `EXTRACTION_FAILED` |
 
-Text files for all, plus 1 and 2 as real PDFs (print to PDF from the browser). The fake extractor and fake item matching return fixed results by file name.
+All 8 are real PDFs in `samples/`. The fake extractor and fake item matching return fixed results by file name.
 
 ## Screen
 Angular, right-to-left, plain CSS, clean and clear.
