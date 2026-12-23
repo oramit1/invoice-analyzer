@@ -1,0 +1,174 @@
+<a class="back" routerLink="/">חזרה לרשימה</a>
+
+@if (invoice.error(); as error) {
+  <p class="panel message" role="alert">
+    {{ errorMessage(error) }}
+    <button class="link" type="button" (click)="invoice.reload()">ניסיון נוסף</button>
+  </p>
+} @else if (!invoice.hasValue()) {
+  <p class="panel message">טוענים את החשבונית…</p>
+} @else {
+  @let current = invoice.value();
+  @let view = state(current);
+
+  <h1>{{ current.supplierName ?? 'ספק לא זוהה' }}</h1>
+  <dl class="facts">
+    <div>
+      <dt>חשבונית</dt>
+      <dd>
+        <bdi>{{ current.invoiceNumber ?? 'לא זוהתה' }}</bdi>
+      </dd>
+    </div>
+    <div>
+      <dt>הזמנה</dt>
+      <dd>
+        <bdi>{{ current.orderNumber ?? 'לא זוהתה' }}</bdi>
+      </dd>
+    </div>
+    <div>
+      <dt>סניף</dt>
+      <dd>{{ current.order?.branch ?? '—' }}</dd>
+    </div>
+    <div>
+      <dt>תאריך</dt>
+      <dd>{{ (current.invoiceDate | date: 'dd/MM/yyyy') ?? '—' }}</dd>
+    </div>
+    <div>
+      <dt>סכום</dt>
+      <dd>{{ current.totalAgorot | shekels }}</dd>
+    </div>
+    <div>
+      <dt>קובץ</dt>
+      <dd>
+        <bdi>{{ current.fileName }}</bdi>
+      </dd>
+    </div>
+  </dl>
+
+  <section class="verdict panel" [class]="view.tone">
+    <div class="summary">
+      <h2>{{ view.headline }}</h2>
+      @if (current.paidAt) {
+        <p>סומנה כשולמה ב־{{ current.paidAt | date: 'dd/MM/yyyy, HH:mm' }}</p>
+      } @else if (current.decidedAt) {
+        <p>הוחלט ב־{{ current.decidedAt | date: 'dd/MM/yyyy, HH:mm' }}</p>
+      }
+
+      @if (current.issues.length > 0) {
+        @if (view.tone !== 'blocked') {
+          <p class="found">מה המערכת מצאה:</p>
+        }
+        <ul>
+          @for (issue of current.issues; track $index) {
+            <li>{{ issue.message }}</li>
+          }
+        </ul>
+      } @else {
+        <p>כל הבדיקות עברו.</p>
+      }
+
+      @if (current.duplicateOf; as earlier) {
+        <a [routerLink]="['/invoices', earlier.id]">מעבר לחשבונית הקודמת</a>
+      }
+    </div>
+
+    @if (!current.paidAt) {
+      <div class="actions">
+        @if (canPay(current)) {
+          <button
+            class="button primary"
+            type="button"
+            [disabled]="saving()"
+            (click)="pay(current.id)"
+          >
+            סימון כשולמה
+          </button>
+        } @else {
+          <button
+            class="button"
+            type="button"
+            [disabled]="saving()"
+            (click)="decide(current.id, 'APPROVED')"
+          >
+            {{ current.status === 'OK' ? 'אישור לתשלום' : 'אישור בכל זאת' }}
+          </button>
+        }
+        @if (current.decision !== 'REJECTED') {
+          <button
+            class="button"
+            [class.reject]="view.tone === 'blocked'"
+            type="button"
+            [disabled]="saving()"
+            (click)="decide(current.id, 'REJECTED')"
+          >
+            דחייה
+          </button>
+        }
+      </div>
+    }
+  </section>
+  <div aria-live="polite">
+    @if (saveError(); as message) {
+      <p class="error">{{ message }}</p>
+    }
+  </div>
+
+  <h2 class="title">השוואה בין ההזמנה לחשבונית</h2>
+  <section class="panel">
+    @if (rows().length === 0) {
+      <p class="message">לא נקראו פריטים מהקובץ.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">פריט</th>
+            <th scope="col">כמות בהזמנה</th>
+            <th scope="col">כמות בחשבונית</th>
+            <th scope="col">מחיר מוסכם</th>
+            <th scope="col">מחיר שנגבה</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track $index) {
+            <tr>
+              <th scope="row">
+                {{ row.name }}
+                @if (!row.item) {
+                  <small>לא חויב בחשבונית</small>
+                } @else if (!row.ordered) {
+                  <small [class.over]="current.order">{{
+                    current.order ? 'לא מופיע בהזמנה' : 'אין הזמנה להשוואה'
+                  }}</small>
+                } @else if (row.ordered.name !== row.name) {
+                  <small>בהזמנה: {{ row.ordered.name }}</small>
+                }
+              </th>
+              <td data-label="כמות בהזמנה">{{ row.ordered?.quantity ?? '—' }}</td>
+              <td data-label="כמות בחשבונית">
+                <span [class]="row.quantityDifference">{{ row.item?.quantity ?? '—' }}</span>
+                @if (row.quantityDifference; as side) {
+                  <small [class]="side">{{
+                    side === 'over' ? 'יותר מההזמנה' : 'פחות מההזמנה'
+                  }}</small>
+                }
+              </td>
+              <td data-label="מחיר מוסכם">
+                {{ row.ordered?.unitPriceAgorot ?? null | shekels }}
+              </td>
+              <td data-label="מחיר שנגבה">
+                <span [class]="row.priceDifference">{{
+                  row.item?.unitPriceAgorot ?? null | shekels
+                }}</span>
+                @if (row.priceDifference; as side) {
+                  <small [class]="side">{{
+                    side === 'over' ? 'גבוה מהמוסכם' : 'נמוך מהמוסכם'
+                  }}</small>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+}

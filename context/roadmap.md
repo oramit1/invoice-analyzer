@@ -24,9 +24,9 @@ Commit after every step. If you start late, shift the times and keep the order.
 **Done when:** all 8 samples, uploaded in order, match the table in `architecture.md`, and paying a blocked invoice returns 409.
 
 ## 3 Screen
-- [ ] List, opens on blocked and unhandled
-- [ ] Details: reasons, then order against invoice with differences highlighted
-- [ ] Approve, reject, mark as paid, upload
+- [x] List, opens on blocked and unhandled
+- [x] Details: reasons, then order against invoice with differences highlighted
+- [x] Approve, reject, mark as paid, upload
 
 **Done when:** sample 2 is uploaded from the screen, shows 150 ILS over, and a decision survives a refresh. Function first, styling last.
 
