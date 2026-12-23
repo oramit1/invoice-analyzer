@@ -11,8 +11,8 @@
 Commit after every step. If you start late, shift the times and keep the order.
 
 ## 1 Skeleton
-- [ ] NestJS, Angular, PostgreSQL in Docker on a free port, `.env.example`, `.gitignore`
-- [ ] All 4 entities, seeded orders that fit the samples
+- [x] NestJS, Angular, PostgreSQL in Docker on a free port, `.env.example`, `.gitignore`
+- [x] All 4 entities, seeded orders that fit the samples
 
 **Done when:** the server connects and the orders are in the database.
 

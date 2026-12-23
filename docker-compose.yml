@@ -1,0 +1,19 @@
+name: invoices-analyzer
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: invoices
+      POSTGRES_PASSWORD: invoices
+      POSTGRES_DB: invoices
+    ports:
+      - '127.0.0.1:5435:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U invoices']
+      interval: 2s
+      retries: 15
+
+volumes:
+  postgres-data:
