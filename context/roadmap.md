@@ -11,33 +11,33 @@
 Commit after every step. If you start late, shift the times and keep the order.
 
 ## 1 Skeleton
-- [ ] NestJS, Angular, PostgreSQL in Docker on a free port, `.env.example`, `.gitignore`
-- [ ] All 4 entities, seeded orders that fit the samples
+- [x] NestJS, Angular, PostgreSQL in Docker on a free port, `.env.example`, `.gitignore`
+- [x] All 4 entities, seeded orders that fit the samples
 
 **Done when:** the server connects and the orders are in the database.
 
 ## 2 Server flow
-- [ ] `check.ts` and its 7 tests. **Show it to the user before continuing**
-- [ ] Extractor interface, fake extractor, 8 sample text files
-- [ ] The 4 endpoints
+- [x] `check.ts` and its 7 tests. **Show it to the user before continuing**
+- [x] Extractor interface, fake extractor, 8 sample files
+- [x] The 4 endpoints
 
 **Done when:** all 8 samples, uploaded in order, match the table in `architecture.md`, and paying a blocked invoice returns 409.
 
 ## 3 Screen
-- [ ] List, opens on blocked and unhandled
-- [ ] Details: reasons, then order against invoice with differences highlighted
-- [ ] Approve, reject, mark as paid, upload
+- [x] List, opens on blocked and unhandled
+- [x] Details: reasons, then order against invoice with differences highlighted
+- [x] Approve, reject, mark as paid, upload
 
 **Done when:** sample 2 is uploaded from the screen, shows 150 ILS over, and a decision survives a refresh. Function first, styling last.
 
 ## 4 Gemini
-- [ ] Extraction from text and PDF
-- [ ] Matching item names that are not identical
+- [x] Extraction from text and PDF
+- [x] Matching item names that are not identical
 
 **Done when:** samples 2 and 7 work with the real model, and a wrong key gives `EXTRACTION_FAILED`.
 
 ## 5 Demo
-- [ ] Clean data, one practice run
+- [x] Clean data, one practice run
 
 1. The problem in one sentence
 2. Upload invoice 1 → OK, mark as paid

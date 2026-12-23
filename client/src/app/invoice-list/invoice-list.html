@@ -1,0 +1,74 @@
+<h1>חשבוניות ספקים</h1>
+
+<nav aria-label="סינון חשבוניות">
+  @for (option of views; track option.id) {
+    <a
+      routerLink="/"
+      [queryParams]="{ view: option.id === 'todo' ? null : option.id }"
+      [class.current]="option.id === current().id"
+      [attr.aria-current]="option.id === current().id ? 'page' : null"
+      >{{ option.label }}
+      @if (option.id === current().id && invoices.hasValue()) {
+        <span class="count">{{ invoices.value().length }}</span>
+      }
+    </a>
+  }
+</nav>
+
+<section class="panel">
+  @if (invoices.error(); as error) {
+    <p class="message" role="alert">
+      {{ errorMessage(error) }}
+      <button class="link" type="button" (click)="invoices.reload()">ניסיון נוסף</button>
+    </p>
+  } @else if (!invoices.hasValue()) {
+    <p class="message">טוענים חשבוניות…</p>
+  } @else if (invoices.value().length === 0) {
+    <p class="message">{{ current().empty }}</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">ספק</th>
+          <th scope="col">סניף</th>
+          <th scope="col">סכום</th>
+          <th scope="col">סיבה</th>
+          <th scope="col">מצב</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (invoice of invoices.value(); track invoice.id) {
+          <tr>
+            <td class="supplier">
+              <a [routerLink]="['/invoices', invoice.id]">{{
+                invoice.supplierName ?? 'ספק לא זוהה'
+              }}</a>
+              <small>
+                @if (invoice.invoiceNumber) {
+                  חשבונית <bdi>{{ invoice.invoiceNumber }}</bdi>
+                } @else {
+                  <bdi>{{ invoice.fileName }}</bdi>
+                }
+              </small>
+            </td>
+            <td data-label="סניף">{{ invoice.order?.branch ?? '—' }}</td>
+            <td data-label="סכום" class="amount">{{ invoice.totalAgorot | shekels }}</td>
+            <td class="reason">
+              @if (invoice.issues[0]; as main) {
+                {{ main.message }}
+                @if (invoice.issues.length > 1) {
+                  <small>ועוד {{ invoice.issues.length - 1 }}</small>
+                }
+              } @else {
+                <span class="none">כל הבדיקות עברו</span>
+              }
+            </td>
+            <td>
+              <span class="chip" [class]="state(invoice).tone">{{ state(invoice).label }}</span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

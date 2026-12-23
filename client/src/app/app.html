@@ -1,0 +1,21 @@
+<header>
+  <div class="bar">
+    <a class="brand" routerLink="/">בדיקת חשבוניות</a>
+    <input #file type="file" accept=".pdf,.txt" hidden (change)="upload(file)" />
+    <button class="button primary" type="button" [disabled]="uploading()" (click)="file.click()">
+      {{ uploading() ? 'קוראים ובודקים…' : 'העלאת חשבונית' }}
+    </button>
+  </div>
+</header>
+
+<main>
+  <div aria-live="polite">
+    @if (error(); as message) {
+      <p class="error">
+        {{ message }}
+        <button class="link" type="button" (click)="error.set(null)">סגירה</button>
+      </p>
+    }
+  </div>
+  <router-outlet />
+</main>
