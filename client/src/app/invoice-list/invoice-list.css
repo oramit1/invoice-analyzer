@@ -28,7 +28,7 @@ nav a.current {
 }
 
 tbody tr {
-  position: relative;
+  cursor: pointer;
 }
 
 tbody tr:hover {
@@ -39,13 +39,6 @@ tbody tr:hover {
   color: var(--ink);
   font-weight: 600;
   text-decoration: none;
-}
-
-/* The link covers the row, so all of it is clickable. */
-.supplier a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
 }
 
 .amount {
