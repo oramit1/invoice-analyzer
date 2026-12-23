@@ -4,12 +4,19 @@ import {
   type InvoiceExtractor,
 } from '../extraction/extractor.js';
 import { FakeExtractor } from '../extraction/fake.extractor.js';
+import { GeminiExtractor } from '../extraction/gemini.extractor.js';
 import { InvoicesController } from './invoices.controller.js';
 import { InvoicesService } from './invoices.service.js';
 
 function createExtractor(): InvoiceExtractor {
-  const name = process.env.EXTRACTOR;
+  const { EXTRACTOR: name, GEMINI_API_KEY, GEMINI_MODEL } = process.env;
   if (name === 'fake') return new FakeExtractor();
+  if (name === 'gemini') {
+    if (!GEMINI_API_KEY || !GEMINI_MODEL) {
+      throw new Error('GEMINI_API_KEY and GEMINI_MODEL are missing in .env');
+    }
+    return new GeminiExtractor(GEMINI_API_KEY, GEMINI_MODEL);
+  }
   throw new Error(`EXTRACTOR "${name}" is not supported`);
 }
 
