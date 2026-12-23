@@ -37,7 +37,7 @@ Commit after every step. If you start late, shift the times and keep the order.
 **Done when:** samples 2 and 7 work with the real model, and a wrong key gives `EXTRACTION_FAILED`.
 
 ## 5 Demo
-- [ ] Clean data, one practice run
+- [x] Clean data, one practice run
 
 1. The problem in one sentence
 2. Upload invoice 1 → OK, mark as paid
