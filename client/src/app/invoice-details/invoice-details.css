@@ -1,0 +1,128 @@
+.back {
+  display: inline-block;
+  margin-block-end: 16px;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-block: 12px 24px;
+}
+
+dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+dd {
+  font-weight: 600;
+}
+
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: 24px;
+}
+
+.verdict.blocked {
+  border-color: #f0c4c0;
+  background: var(--blocked-soft);
+}
+
+.verdict.ok {
+  border-color: #b9dec9;
+  background: var(--ok-soft);
+}
+
+.summary {
+  flex: 1 1 380px;
+}
+
+.summary h2 {
+  font-size: 1.375rem;
+}
+
+.blocked h2 {
+  color: var(--blocked);
+}
+
+.ok h2 {
+  color: var(--ok);
+}
+
+.found {
+  margin-block-start: 12px;
+  font-weight: 600;
+}
+
+ul {
+  padding-inline-start: 20px;
+}
+
+.blocked ul {
+  margin-block: 8px;
+  font-size: 1.125rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.reject {
+  border-color: var(--blocked);
+  background: var(--blocked);
+  color: #fff;
+}
+
+.button.reject:hover:enabled {
+  border-color: #8f1d17;
+  background: #8f1d17;
+}
+
+.error {
+  margin-block: 16px 0;
+}
+
+.title {
+  margin-block: 32px 12px;
+}
+
+tbody th {
+  font-weight: 600;
+}
+
+small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.over {
+  color: var(--blocked);
+}
+
+.under {
+  color: var(--accent);
+}
+
+span.over,
+span.under {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+span.over {
+  background: var(--blocked-soft);
+}
+
+span.under {
+  background: #e8eff8;
+}

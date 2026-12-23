@@ -1,0 +1,41 @@
+header {
+  background: var(--surface);
+  border-block-end: 1px solid var(--line);
+}
+
+.bar,
+main {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+}
+
+.brand {
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+main {
+  padding-block: 32px 64px;
+}
+
+@media (max-width: 700px) {
+  .bar,
+  main {
+    padding-inline: 16px;
+  }
+
+  main {
+    padding-block-start: 24px;
+  }
+}

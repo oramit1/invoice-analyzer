@@ -1,0 +1,67 @@
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-block: 20px 16px;
+}
+
+nav a {
+  padding-block: 8px;
+  border-block-end: 3px solid transparent;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--ink);
+}
+
+nav a.current {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.count {
+  margin-inline-start: 4px;
+  color: var(--accent);
+}
+
+tbody tr {
+  position: relative;
+}
+
+tbody tr:hover {
+  background: #f8fafb;
+}
+
+.supplier a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* The link covers the row, so all of it is clickable. */
+.supplier a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.amount {
+  white-space: nowrap;
+}
+
+.reason {
+  max-width: 400px;
+}
+
+small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.none {
+  color: var(--muted);
+}
