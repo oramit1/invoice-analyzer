@@ -14,7 +14,7 @@ A hotel chain pays thousands of supplier invoices a month without checking them.
 - Mark an invoice as paid
 
 ## Out of the demo
-Login, real purchasing system, mailbox connection, sending money, several invoices that together exceed one order.
+Login, real purchasing system, mailbox connection, sending money, several invoices that together exceed one order, comparing the invoice total to the sum of its lines (the total may include VAT).
 
 ## Stack
 NestJS + TypeORM, PostgreSQL in Docker, Angular, Gemini (model name and key from env).

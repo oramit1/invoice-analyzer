@@ -17,9 +17,9 @@ Commit after every step. If you start late, shift the times and keep the order.
 **Done when:** the server connects and the orders are in the database.
 
 ## 2 Server flow
-- [ ] `check.ts` and its 7 tests. **Show it to the user before continuing**
-- [ ] Extractor interface, fake extractor, 8 sample text files
-- [ ] The 4 endpoints
+- [x] `check.ts` and its 7 tests. **Show it to the user before continuing**
+- [x] Extractor interface, fake extractor, 8 sample text files
+- [x] The 4 endpoints
 
 **Done when:** all 8 samples, uploaded in order, match the table in `architecture.md`, and paying a blocked invoice returns 409.
 
