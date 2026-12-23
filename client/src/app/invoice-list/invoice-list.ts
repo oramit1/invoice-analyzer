@@ -1,5 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { invoiceState } from '../invoice-state';
 import { errorMessage, InvoicesService, InvoiceView } from '../invoices.service';
 import { ShekelsPipe } from '../shekels.pipe';
@@ -11,6 +11,8 @@ import { ShekelsPipe } from '../shekels.pipe';
   templateUrl: './invoice-list.html',
 })
 export class InvoiceList {
+  private readonly router = inject(Router);
+
   /** From the address bar, so refresh and back keep the chosen view. */
   readonly view = input<string>();
 
@@ -26,4 +28,10 @@ export class InvoiceList {
 
   protected readonly state = invoiceState;
   protected readonly errorMessage = errorMessage;
+
+  /** The whole row is clickable. The link inside handles its own clicks. */
+  protected open(id: number, event: MouseEvent): void {
+    if ((event.target as Element).closest('a')) return;
+    void this.router.navigate(['/invoices', id]);
+  }
 }

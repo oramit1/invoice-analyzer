@@ -38,7 +38,7 @@
       </thead>
       <tbody>
         @for (invoice of invoices.value(); track invoice.id) {
-          <tr>
+          <tr (click)="open(invoice.id, $event)">
             <td class="supplier">
               <a [routerLink]="['/invoices', invoice.id]">{{
                 invoice.supplierName ?? 'ספק לא זוהה'
