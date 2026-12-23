@@ -31,8 +31,8 @@ Commit after every step. If you start late, shift the times and keep the order.
 **Done when:** sample 2 is uploaded from the screen, shows 150 ILS over, and a decision survives a refresh. Function first, styling last.
 
 ## 4 Gemini
-- [ ] Extraction from text and PDF
-- [ ] Matching item names that are not identical
+- [x] Extraction from text and PDF
+- [x] Matching item names that are not identical
 
 **Done when:** samples 2 and 7 work with the real model, and a wrong key gives `EXTRACTION_FAILED`.
 
